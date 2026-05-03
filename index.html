@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zimbabwe Youth Diaspora Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D08A;
+    --gold-dark: #8B6914;
+    --green-zim: #006400;
+    --red-zim: #C8102E;
+    --black: #0A0A0A;
+    --black-2: #0F0F0D;
+    --black-3: #080808;
+    --white: #FAFAF7;
+    --cream: #F5F0E8;
+    --border: rgba(201,168,76,0.22);
+    --border-hover: rgba(201,168,76,0.5);
+    --text-muted: rgba(250,250,247,0.55);
+    --text-sub: rgba(250,250,247,0.72);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===================== NAV ===================== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,10,0.93);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 0.9rem 3rem; }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-logo span {
+    display: block;
+    font-size: 0.55rem;
+    letter-spacing: 0.22em;
+    color: var(--text-muted);
+    margin-top: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 100%;
+    height: 1px;
+    background: var(--gold);
+    transition: right 0.25s ease;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { right: 0; }
+
+  .nav-cta {
+    font-size: 0.73rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    padding: 0.55rem 1.4rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--white);
+    transition: all 0.3s;
+  }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0.6) 50%, rgba(10,10,10,0.95) 80%, var(--black) 100%),
+      linear-gradient(90deg, rgba(10,10,10,0.5) 0%, transparent 60%),
+      url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1600&q=85') center/cover no-repeat;
+  }
+
+  .hero-flag-stripe {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg,
+      var(--green-zim) 0%, var(--green-zim) 33.33%,
+      var(--gold) 33.33%, var(--gold) 66.66%,
+      var(--red-zim) 66.66%);
+    z-index: 2;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1.04;
+    margin-bottom: 1.8rem;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.5s forwards;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-sub);
+    max-width: 520px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.7s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.9s forwards;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 3rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+  .hero-scroll span {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    writing-mode: vertical-rl;
+  }
+  .hero-scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* ===================== BUTTONS ===================== */
+  .btn-primary {
+    padding: 1rem 2.2rem;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-primary:hover::after { transform: translateX(0); }
+
+  .btn-outline {
+    padding: 1rem 2.2rem;
+    background: transparent;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid rgba(250,250,247,0.28);
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover {
+    border-color: var(--white);
+    background: rgba(250,250,247,0.07);
+    transform: translateY(-2px);
+  }
+
+  /* ===================== SECTIONS ===================== */
+  section { padding: 7rem 3rem; }
+
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.12;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ===================== ABOUT ===================== */
+  .about { background: var(--black); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3.5rem;
+  }
+
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--text-sub);
+    font-weight: 300;
+    margin-bottom: 1.3rem;
+  }
+  .about-text p strong { color: var(--white); font-weight: 500; }
+
+  .about-quote {
+    border-left: 2px solid var(--gold);
+    padding: 0.5rem 0 0.5rem 1.6rem;
+    margin: 2rem 0;
+  }
+  .about-quote blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--white);
+  }
+  .about-quote cite {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 0.8rem;
+    font-style: normal;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    position: sticky;
+    top: 120px;
+  }
+
+  .stat-card {
+    background: var(--black);
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .stat-card:hover { background: #111109; }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 2px;
+    background: transparent;
+    transition: background 0.3s;
+  }
+  .stat-card:hover::before { background: var(--gold); }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+  .stat-label {
+    font-size: 0.73rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+  }
+
+  /* ===================== PILLARS ===================== */
+  .pillars { background: var(--black-2); }
+
+  .pillars-intro {
+    max-width: 560px;
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 4rem;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .pillar {
+    background: var(--black-2);
+    padding: 3rem 2.5rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 100%;
+    height: 1px;
+    background: var(--gold);
+    transition: right 0.4s ease;
+  }
+  .pillar:hover { background: #131310; }
+  .pillar:hover::after { right: 0; }
+
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 400;
+    color: rgba(201,168,76,0.12);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    transition: color 0.3s;
+    user-select: none;
+  }
+  .pillar:hover .pillar-num { color: rgba(201,168,76,0.3); }
+
+  .pillar-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .pillar:hover .pillar-icon-wrap {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+  .pillar-icon-wrap svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+
+  .pillar-text {
+    font-size: 0.85rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .pillar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+  }
+  .pillar-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  /* ===================== IMPACT ===================== */
+  .impact { background: var(--black); }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+
+  .impact-card {
+    background: var(--black);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+  }
+  .impact-card:hover { background: #0e0e0c; }
+
+  .impact-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+  .impact-icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .impact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.7rem;
+  }
+  .impact-text {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* ===================== JOIN / FORM ===================== */
+  .join { background: var(--black-2); }
+
+  .join-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    margin-top: 1rem;
+  }
+
+  .join-left .section-title { font-size: clamp(2rem, 4vw, 3rem); }
+
+  .join-left p {
+    font-size: 0.92rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-top: 1.2rem;
+  }
+
+  .join-left-benefits {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .join-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .join-benefit-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+  .join-benefit span {
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    line-height: 1.6;
+  }
+
+  .form-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+  }
+
+  .form-header {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .form-subheader {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .form-group { margin-bottom: 1rem; }
+  .form-label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.18);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    resize: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(250,250,247,0.22); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.04);
+  }
+  .form-group select {
+    color: rgba(250,250,247,0.5);
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C9A84C' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+  .form-group select option { background: #1a1a15; color: var(--white); }
+  .form-group select.filled { color: var(--white); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 0.5rem;
+  }
+  .form-btn:hover { background: var(--gold-light); }
+  .form-btn:active { transform: scale(0.99); }
+
+  .form-success {
+    display: none;
+    padding: 1.2rem;
+    border: 1px solid rgba(0,100,0,0.35);
+    background: rgba(0,100,0,0.08);
+    margin-top: 1rem;
+    text-align: center;
+  }
+  .form-success p {
+    font-size: 0.85rem;
+    color: #5dbf5d;
+    line-height: 1.6;
+  }
+
+  .form-note {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  /* ===================== AMBASSADOR SECTION ===================== */
+  .ambassador { background: var(--black); }
+
+  .ambassador-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .ambassador-inner .section-label { justify-content: center; }
+  .ambassador-inner .section-label::before { display: none; }
+
+  .ambassador-quote-block {
+    margin: 3rem auto;
+    max-width: 640px;
+    padding: 3rem;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .ambassador-quote-block::before {
+    content: '"';
+    position: absolute;
+    top: -1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    line-height: 1;
+    background: var(--black);
+    padding: 0 1rem;
+  }
+  .ambassador-quote-block blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.6;
+  }
+  .ambassador-quote-block cite {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 1.5rem;
+    font-style: normal;
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: var(--black-3);
+    padding: 5rem 3rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-top {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 1fr;
+    gap: 3.5rem;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .footer-brand-desc {
+    font-size: 0.82rem;
+    color: rgba(250,250,247,0.35);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 260px;
+  }
+
+  .footer-flag {
+    display: flex;
+    gap: 0;
+    margin-top: 1.5rem;
+    height: 3px;
+    max-width: 80px;
+  }
+  .footer-flag div {
+    flex: 1;
+  }
+
+  .footer-col h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 0.82rem;
+    color: rgba(250,250,247,0.38);
+    text-decoration: none;
+    margin-bottom: 0.6rem;
+    transition: color 0.2s;
+    cursor: pointer;
+    font-weight: 300;
+  }
+  .footer-col a:hover { color: var(--white); }
+
+  .footer-bottom {
+    max-width: 1000px;
+    margin: 2.5rem auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom span {
+    font-size: 0.72rem;
+    color: rgba(250,250,247,0.2);
+  }
+  .footer-credits {
+    font-size: 0.7rem;
+    color: rgba(250,250,247,0.18);
+  }
+
+  /* ===================== ANIMATIONS ===================== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.6); opacity: 0.4; }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up.delay-1 { transition-delay: 0.1s; }
+  .fade-up.delay-2 { transition-delay: 0.2s; }
+  .fade-up.delay-3 { transition-delay: 0.3s; }
+
+  /* ===================== MOBILE ===================== */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10,10,10,0.97);
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      z-index: 200;
+    }
+    .nav-links.open a { font-size: 1.3rem; letter-spacing: 0.15em; }
+    .nav-cta { display: none; }
+    .hamburger { display: flex; z-index: 300; }
+
+    .hero { padding: 0 1.5rem 5rem; }
+    section { padding: 5rem 1.5rem; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-stats { position: static; }
+
+    .pillars-grid { grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: 1fr; }
+
+    .join-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+
+    .ambassador-quote-block { padding: 2rem 1.5rem; }
+    .ambassador-quote-block blockquote { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    ZYD Project
+    <span>Zimbabwe Youth Diaspora</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#vision" onclick="closeMenu()">Vision</a></li>
+    <li><a href="#pillars" onclick="closeMenu()">Initiatives</a></li>
+    <li><a href="#impact" onclick="closeMenu()">Impact</a></li>
+    <li><a href="#join" onclick="closeMenu()">Join</a></li>
+  </ul>
+  <a href="#join" class="nav-cta">Join the Network</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span id="h1"></span>
+    <span id="h2"></span>
+    <span id="h3"></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-flag-stripe"></div>
+  <div class="hero-bg"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Zimbabwe &nbsp;·&nbsp; France &nbsp;·&nbsp; Diaspora</div>
+    <h1>Bridging<br>Distance Into<br><em>Opportunity</em></h1>
+    <p class="hero-sub">
+      A new generation of Youth Zimbabweans is rising across France — educated, ambitious, and connected. 
+      This project builds the bridge between them and their homeland.
+    </p>
+    <div class="hero-actions">
+      <a href="#join" class="btn-primary">Join the Network</a>
+      <a href="#vision" class="btn-outline">Discover the Project</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- VISION / ABOUT -->
+<section class="about" id="vision">
+  <div class="section-inner">
+    <div class="section-label fade-up">The Vision</div>
+    <h2 class="section-title fade-up delay-1">This generation is not lost —<br>it is simply waiting to be <em>engaged</em></h2>
+    <div class="about-grid">
+      <div class="about-text fade-up delay-2">
+        <p>
+          Following the April 18th Independence celebration, something became clear: 
+          <strong>more and more Youth Zimbabweans are arriving in France</strong>. 
+          These are not people who have turned their backs on Zimbabwe — they are people who have not yet found 
+          a structured way to stay connected.
+        </p>
+        <p>
+          They carry skills, ideas, and a deep sense of identity. What they lack is a <strong>bridge</strong>: 
+          to institutions, to opportunities, and to each other.
+        </p>
+        <div class="about-quote">
+          <blockquote>
+            "This project is personal to me, because I see this gap every single day."
+          </blockquote>
+          <cite>Shanna &nbsp;—&nbsp; Project Founder</cite>
+        </div>
+        <p>
+          The <strong>Zimbabwe Youth Diaspora Project</strong> exists to close that gap — 
+          by creating real, sustainable channels of engagement between the embassy and this powerful generation.
+        </p>
+      </div>
+      <div class="about-stats fade-up delay-3">
+        <div class="stat-card">
+          <div class="stat-num">↑</div>
+          <div class="stat-label">Growing wave of youth joining the diaspora</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Core pillars of engagement</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Potential unlocked through connection</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Mission: reconnect a generation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars" id="pillars">
+  <div class="section-inner">
+    <div class="section-label fade-up">Key Initiatives</div>
+    <h2 class="section-title fade-up delay-1">Four pillars,<br>one <em>mission</em></h2>
+    <p class="pillars-intro fade-up delay-2">
+      Each initiative is designed to create lasting, structural engagement — not just one-off events, 
+      but a sustainable ecosystem where Youth Zimbabweans can contribute, grow, and belong.
+    </p>
+    <div class="pillars-grid">
+
+      <div class="pillar fade-up">
+        <div class="pillar-icon-wrap">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <div class="pillar-num">01</div>
+        <div class="pillar-title">Digital Engagement Platform</div>
+        <p class="pillar-text">
+          A central hub for news, opportunities, and networking. A direct communication channel between the embassy 
+          and diaspora youth — meeting Youth Zimbabweans where they already are.
+        </p>
+        <div class="pillar-tags">
+          <span class="pillar-tag">Website / App</span>
+          <span class="pillar-tag">Newsletter</span>
+          <span class="pillar-tag">Social Media</span>
+        </div>
+      </div>
+
+      <div class="pillar fade-up delay-1">
+        <div class="pillar-icon-wrap">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="7" r="4"/>
+            <path d="M5.5 21a8.38 8.38 0 0113 0"/>
+            <circle cx="4" cy="15" r="2.5"/>
+            <circle cx="20" cy="15" r="2.5"/>
+          </svg>
+        </div>
+        <div class="pillar-num">02</div>
+        <div class="pillar-title">Youth Diaspora Network</div>
+        <p class="pillar-text">
+          Local chapters in key European cities. Regular meetups, forums, and networking events 
+          that build real community and maintain a living connection to Zimbabwe.
+        </p>
+        <div class="pillar-tags">
+          <span class="pillar-tag">City Chapters</span>
+          <span class="pillar-tag">Meetups</span>
+          <span class="pillar-tag">Forums</span>
+        </div>
+      </div>
+
+      <div class="pillar fade-up delay-2">
+        <div class="pillar-icon-wrap">
+          <svg viewBox="0 0 24 24">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6"/>
+            <path d="M11 2a10 10 0 010 20"/>
+            <path d="M15 9l-3 3-3-3"/>
+          </svg>
+        </div>
+        <div class="pillar-num">03</div>
+        <div class="pillar-title">Mentorship & Skills Exchange</div>
+        <p class="pillar-text">
+          Connecting Youth professionals abroad with peers and institutions in Zimbabwe. 
+          Virtual workshops, training programs, and collaboration projects for concrete, measurable impact.
+        </p>
+        <div class="pillar-tags">
+          <span class="pillar-tag">Mentorship</span>
+          <span class="pillar-tag">Workshops</span>
+          <span class="pillar-tag">Collaboration</span>
+        </div>
+      </div>
+
+      <div class="pillar fade-up delay-3">
+        <div class="pillar-icon-wrap">
+          <svg viewBox="0 0 24 24">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <div class="pillar-num">04</div>
+        <div class="pillar-title">Annual Diaspora Youth Forum</div>
+        <p class="pillar-text">
+          An annual summit in partnership with the embassy. Focused on investment, entrepreneurship, 
+          and innovation — transforming diaspora energy into actionable development for Zimbabwe.
+        </p>
+        <div class="pillar-tags">
+          <span class="pillar-tag">Annual Event</span>
+          <span class="pillar-tag">Investment</span>
+          <span class="pillar-tag">Innovation</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="section-inner">
+    <div class="section-label fade-up">Expected Impact</div>
+    <h2 class="section-title fade-up delay-1">Transforming <em>distance</em><br>into development</h2>
+    <div class="impact-grid">
+      <div class="impact-card fade-up">
+        <div class="impact-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <div class="impact-title">Stronger Belonging</div>
+        <p class="impact-text">Rebuild a sense of identity and connection among Youth Zimbabweans abroad, turning isolation into community.</p>
+      </div>
+      <div class="impact-card fade-up delay-1">
+        <div class="impact-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="impact-title">Increased Participation</div>
+        <p class="impact-text">Enable active, measurable contributions to Zimbabwe's national development from abroad — in skills, investment, and innovation.</p>
+      </div>
+      <div class="impact-card fade-up delay-2">
+        <div class="impact-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="impact-title">Institutional Trust</div>
+        <p class="impact-text">Improve communication and trust between the Zimbabwean embassy and the Youth diaspora through structured, consistent engagement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMBASSADOR QUOTE -->
+<section class="ambassador">
+  <div class="ambassador-inner">
+    <div class="section-label">The Approach</div>
+    <h2 class="section-title fade-up">A message to<br><em>Your Excellency</em></h2>
+    <div class="ambassador-quote-block fade-up delay-1">
+      <blockquote>
+        "This generation is already strong. What it needs is structure, visibility, and connection. 
+        With your support, we can transform this diaspora into a powerful partner for Zimbabwe."
+      </blockquote>
+      <cite>Shanna &nbsp;—&nbsp; Presented to the Ambassador of Zimbabwe in France</cite>
+    </div>
+    <a href="#join" class="btn-primary">Join the Movement</a>
+  </div>
+</section>
+
+<!-- JOIN / FORM -->
+<section class="join" id="join">
+  <div class="section-inner">
+    <div class="join-layout">
+      <div class="join-left fade-up">
+        <div class="section-label">Join the Network</div>
+        <h2 class="section-title">Be part of<br>the <em>bridge</em></h2>
+        <p>You are talented, ambitious, and proud to be Zimbabwean. This network was built for you. Register your interest and we will be in touch.</p>
+        <div class="join-left-benefits">
+          <div class="join-benefit">
+            <div class="join-benefit-dot"></div>
+            <span>Access to exclusive events, forums, and networking opportunities</span>
+          </div>
+          <div class="join-benefit">
+            <div class="join-benefit-dot"></div>
+            <span>Connect with Youth Zimbabweans across France and Europe</span>
+          </div>
+          <div class="join-benefit">
+            <div class="join-benefit-dot"></div>
+            <span>Be informed of opportunities back home in Zimbabwe</span>
+          </div>
+          <div class="join-benefit">
+            <div class="join-benefit-dot"></div>
+            <span>Participate in mentorship and skills exchange programs</span>
+          </div>
+          <div class="join-benefit">
+            <div class="join-benefit-dot"></div>
+            <span>Contribute your expertise to national development</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card fade-up delay-2">
+        <div class="form-header">Register Your Interest</div>
+        <div class="form-subheader">Free &nbsp;·&nbsp; No commitment &nbsp;·&nbsp; We'll be in touch soon</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First name *</label>
+            <input type="text" id="fname" placeholder="Tendai" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last name *</label>
+            <input type="text" id="lname" placeholder="Moyo" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email address *</label>
+          <input type="email" id="email" placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">City of residence</label>
+          <input type="text" id="city" placeholder="Paris, Lyon, London..." />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Your profile</label>
+          <select id="profile" onchange="this.classList.add('filled')">
+            <option value="" disabled selected>Select your profile</option>
+            <option>Student</option>
+            <option>Youth professional</option>
+            <option>Entrepreneur</option>
+            <option>Researcher / Academic</option>
+            <option>Artist / Creative</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">How can you contribute? (optional)</label>
+          <textarea id="message" rows="3" placeholder="Share your skills, interests, or ideas..."></textarea>
+        </div>
+
+        <button class="form-btn" onclick="handleSubmit()">Register My Interest</button>
+
+        <div class="form-success" id="success">
+          <p>Thank you for joining the network.<br>We will be in touch very soon. Welcome.</p>
+        </div>
+
+        <p class="form-note">Your information is kept confidential and will only be used to contact you about this project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-name">ZYD Project</div>
+      <div class="footer-brand-desc">
+        Zimbabwe Youth Diaspora Engagement Project<br>
+        France &amp; Europe &nbsp;·&nbsp; Est. 2025<br><br>
+        An initiative presented to the Embassy of Zimbabwe in France to engage the new generation of the Zimbabwean diaspora.
+      </div>
+      <div class="footer-flag">
+        <div style="background:#006400"></div>
+        <div style="background:#C9A84C"></div>
+        <div style="background:#C8102E"></div>
+        <div style="background:#0A0A0A;border:1px solid rgba(255,255,255,0.1)"></div>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Project</h4>
+      <a href="#vision">The Vision</a>
+      <a href="#pillars">Initiatives</a>
+      <a href="#impact">Impact</a>
+      <a href="#join">Join the Network</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Initiatives</h4>
+      <a href="#pillars">Digital Platform</a>
+      <a href="#pillars">Youth Network</a>
+      <a href="#pillars">Mentorship</a>
+      <a href="#pillars">Annual Forum</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a>Embassy of Zimbabwe<br>in France</a>
+      <a>A project by Shanna</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Zimbabwe Youth Diaspora Project. All rights reserved.</span>
+    <span class="footer-credits">Built with care for Zimbabwe's future.</span>
+  </div>
+</footer>
+
+<script>
+  /* Scroll animations */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* Sticky nav */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  /* Mobile menu */
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    const links = document.getElementById('navLinks');
+    const h1 = document.getElementById('h1');
+    const h2 = document.getElementById('h2');
+    const h3 = document.getElementById('h3');
+    links.classList.toggle('open', menuOpen);
+    if (menuOpen) {
+      h1.style.transform = 'rotate(45deg) translate(5px, 5px)';
+      h2.style.opacity = '0';
+      h3.style.transform = 'rotate(-45deg) translate(5px, -5px)';
+    } else {
+      h1.style.transform = '';
+      h2.style.opacity = '';
+      h3.style.transform = '';
+    }
+  }
+  function closeMenu() {
+    if (menuOpen) toggleMenu();
+  }
+
+  /* Smooth scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (href === '#') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* Form submission */
+  function handleSubmit() {
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const email = document.getElementById('email').value.trim();
+
+    if (!fname) { alert('Please enter your first name.'); return; }
+    if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
+
+    const btn = document.querySelector('.form-btn');
+    btn.textContent = 'Registering...';
+    btn.style.opacity = '0.7';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      document.getElementById('success').style.display = 'block';
+      btn.style.display = 'none';
+      ['fname', 'lname', 'email', 'city', 'message'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('profile').value = '';
+      document.getElementById('profile').classList.remove('filled');
+    }, 900);
+  }
+</script>
+
+</body>
+</html>
